@@ -1,0 +1,373 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Insurance App — 6 Designs</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700&family=DM+Sans:wght@300;400;500;600&family=Space+Mono:wght@400;700&family=Syne:wght@400;600;700;800&family=Cormorant+Garamond:ital,wght@0,300;0,600;1,300&family=Bebas+Neue&family=Manrope:wght@300;400;600;700;800&family=Fraunces:ital,wght@0,300;0,700;1,300&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body { height: 100%; background: #0a0a0a; overflow: hidden; }
+
+  #design-nav {
+    position: fixed; top: 0; left: 0; right: 0; z-index: 1000;
+    background: rgba(10,10,10,0.92); backdrop-filter: blur(12px);
+    border-bottom: 1px solid rgba(255,255,255,0.08);
+    display: flex; align-items: center; justify-content: center;
+    gap: 8px; padding: 10px 16px; flex-wrap: wrap;
+  }
+  .nav-btn {
+    padding: 6px 14px; border-radius: 20px; border: 1px solid rgba(255,255,255,0.2);
+    background: transparent; color: rgba(255,255,255,0.5); cursor: pointer;
+    font-size: 12px; font-family: 'DM Sans', sans-serif; letter-spacing: .03em;
+    transition: all .2s; white-space: nowrap;
+  }
+  .nav-btn:hover { border-color: rgba(255,255,255,0.5); color: #fff; }
+  .nav-btn.active { background: #fff; color: #000; border-color: #fff; }
+
+  #designs-wrapper {
+    padding-top: 52px; height: 100vh; width: 100%;
+    position: relative;
+  }
+  .design-scene {
+    display: none; position: absolute; inset: 52px 0 0 0;
+    align-items: center; justify-content: center;
+  }
+  .design-scene.active { display: flex; }
+
+  /* ═══ DESIGN 1 — Soft Mint ═══ */
+  #d1 { background: #f0f4f8; }
+  .d1-phone {
+    width: 300px; background: #fff; border-radius: 36px;
+    box-shadow: 0 32px 80px rgba(0,0,0,.18);
+    overflow: hidden; font-family: 'DM Sans', sans-serif;
+    border: 2px solid #e4e8ee;
+  }
+  .d1-statusbar { display: none; }
+  .d1-header { display: flex; justify-content: space-between; align-items: center; padding: 6px 20px 10px; }
+  .d1-title-sm { font-size: 14px; font-weight: 500; color: #444; }
+  .d1-body { padding: 0 20px 28px; }
+  .d1-dots { display: flex; gap: 6px; justify-content: center; margin-bottom: 18px; }
+  .d1-dot { width: 8px; height: 8px; border-radius: 50%; background: #cbd5e1; transition: all .3s; }
+  .d1-dot.active { background: #3b82f6; width: 22px; border-radius: 4px; }
+  .d1-card { background: linear-gradient(145deg, #e0f7f4 0%, #d4edf7 100%); border-radius: 20px; padding: 24px 16px 20px; display: flex; flex-direction: column; align-items: center; min-height: 200px; justify-content: center; gap: 12px; }
+  .d1-card-title { font-size: 17px; font-weight: 700; color: #1e293b; }
+  .d1-icon { font-size: 64px; line-height: 1; }
+  .d1-btn { margin-top: 18px; width: 100%; background: #3b82f6; border: none; border-radius: 50px; color: #fff; font-size: 20px; padding: 14px; cursor: pointer; box-shadow: 0 6px 20px rgba(59,130,246,.4); transition: all .15s; }
+  .d1-btn:hover { transform: translateY(-1px); }
+  .d1-form-label { font-size: 12px; color: #64748b; font-weight: 500; margin-bottom: 5px; margin-top: 14px; }
+  .d1-input { width: 100%; border: 1.5px solid #e2e8f0; border-radius: 10px; padding: 10px 12px; font-size: 14px; font-family: 'DM Sans', sans-serif; color: #1e293b; background: #f8fafc; outline: none; transition: border-color .2s; }
+  .d1-input:focus { border-color: #3b82f6; background: #fff; }
+  .d1-insights-btn { margin-top: 20px; width: 100%; background: #3b82f6; border: none; border-radius: 50px; color: #fff; font-size: 15px; font-weight: 600; padding: 14px; cursor: pointer; font-family: 'DM Sans', sans-serif; box-shadow: 0 6px 20px rgba(59,130,246,.4); transition: all .2s; }
+  .d1-insights-btn:hover { transform: translateY(-1px); }
+
+  /* ═══ DESIGN 2 — Dark Luxury ═══ */
+  #d2 { background: radial-gradient(ellipse at 30% 20%, #1a0a2e 0%, #0d0d0d 70%); }
+  .d2-phone { width: 310px; background: #111118; border-radius: 40px; box-shadow: 0 0 0 1px rgba(255,255,255,.07), 0 40px 100px rgba(0,0,0,.7); overflow: hidden; font-family: 'Syne', sans-serif; }
+  .d2-statusbar { display: none; }
+  .d2-header { display: flex; justify-content: space-between; align-items: center; padding: 6px 22px 14px; }
+  .d2-title-sm { font-size: 13px; font-weight: 600; color: rgba(255,255,255,.7); letter-spacing: .08em; text-transform: uppercase; }
+  .d2-body { padding: 0 22px 32px; }
+  .d2-dots { display: flex; gap: 5px; justify-content: center; margin-bottom: 20px; }
+  .d2-dot { width: 6px; height: 6px; border-radius: 50%; background: rgba(255,255,255,.15); transition: all .3s; }
+  .d2-dot.active { background: #a78bfa; width: 20px; border-radius: 3px; }
+  .d2-card { background: linear-gradient(135deg, #1e1b4b 0%, #312e81 50%, #1e1b4b 100%); border-radius: 24px; padding: 28px 16px 22px; min-height: 200px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 12px; border: 1px solid rgba(167,139,250,.2); position: relative; overflow: hidden; }
+  .d2-card::before { content: ''; position: absolute; top: -40px; right: -40px; width: 120px; height: 120px; border-radius: 50%; background: radial-gradient(circle, rgba(167,139,250,.3) 0%, transparent 70%); }
+  .d2-card-title { font-size: 16px; font-weight: 700; color: #fff; letter-spacing: .05em; }
+  .d2-icon { font-size: 60px; line-height: 1; filter: drop-shadow(0 4px 12px rgba(167,139,250,.5)); }
+  .d2-btn { margin-top: 18px; width: 100%; background: linear-gradient(135deg, #7c3aed, #a78bfa); border: none; border-radius: 50px; color: #fff; font-size: 18px; padding: 15px; cursor: pointer; box-shadow: 0 8px 24px rgba(124,58,237,.5); transition: all .2s; }
+  .d2-btn:hover { transform: translateY(-1px); }
+  .d2-form-label { font-size: 11px; color: rgba(255,255,255,.4); font-weight: 600; letter-spacing: .1em; text-transform: uppercase; margin-bottom: 6px; margin-top: 16px; }
+  .d2-input { width: 100%; background: rgba(255,255,255,.06); border: 1px solid rgba(255,255,255,.1); border-radius: 12px; padding: 11px 14px; color: #fff; font-size: 14px; font-family: 'Syne', sans-serif; outline: none; transition: border-color .2s; }
+  .d2-input:focus { border-color: #a78bfa; background: rgba(167,139,250,.08); }
+  .d2-insights-btn { margin-top: 22px; width: 100%; background: linear-gradient(135deg, #7c3aed, #a78bfa); border: none; border-radius: 50px; color: #fff; font-size: 14px; font-weight: 700; padding: 14px; cursor: pointer; letter-spacing: .06em; text-transform: uppercase; font-family: 'Syne', sans-serif; box-shadow: 0 8px 24px rgba(124,58,237,.5); transition: all .2s; }
+  .d2-insights-btn:hover { transform: translateY(-1px); }
+
+  /* ═══ DESIGN 3 — Coral Sunrise ═══ */
+  #d3 { background: linear-gradient(160deg, #fff1eb 0%, #ffe4d6 50%, #ffd6c4 100%); }
+  .d3-phone { width: 300px; background: #fff; border-radius: 40px; overflow: hidden; font-family: 'Manrope', sans-serif; box-shadow: 0 24px 70px rgba(230,100,60,.18), 0 4px 16px rgba(0,0,0,.06); border: 1.5px solid rgba(255,200,180,.5); }
+  .d3-statusbar { display: none; }
+  .d3-header { display: flex; justify-content: space-between; align-items: center; padding: 6px 22px 12px; }
+  .d3-title-sm { font-size: 13px; font-weight: 600; color: #c05a3a; }
+  .d3-body { padding: 0 20px 28px; }
+  .d3-dots { display: flex; gap: 6px; justify-content: center; margin-bottom: 18px; }
+  .d3-dot { width: 7px; height: 7px; border-radius: 50%; background: #ffd0be; transition: all .3s; }
+  .d3-dot.active { background: #e8602a; width: 22px; border-radius: 4px; }
+  .d3-card { background: linear-gradient(145deg, #fff4ef 0%, #ffe8dc 100%); border-radius: 24px; padding: 26px 16px 22px; min-height: 200px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 12px; border: 1.5px solid rgba(232,96,42,.12); box-shadow: 0 6px 28px rgba(232,96,42,.1); }
+  .d3-card-title { font-size: 16px; font-weight: 700; color: #7a2e14; }
+  .d3-icon { font-size: 64px; line-height: 1; }
+  .d3-tag { font-size: 11px; color: #c05a3a; font-weight: 500; opacity: .7; }
+  .d3-btn { margin-top: 18px; width: 100%; background: linear-gradient(135deg, #e8602a, #f5956a); border: none; border-radius: 50px; color: #fff; font-size: 20px; padding: 14px; cursor: pointer; box-shadow: 0 8px 24px rgba(232,96,42,.38); transition: all .2s; }
+  .d3-btn:hover { transform: translateY(-1px); box-shadow: 0 12px 30px rgba(232,96,42,.45); }
+  .d3-form-label { font-size: 12px; color: #c05a3a; font-weight: 600; margin-bottom: 6px; margin-top: 16px; }
+  .d3-input { width: 100%; background: #fff7f4; border: 1.5px solid rgba(232,96,42,.2); border-radius: 14px; padding: 11px 14px; font-size: 14px; font-family: 'Manrope', sans-serif; color: #7a2e14; outline: none; transition: border-color .2s, box-shadow .2s; }
+  .d3-input:focus { border-color: #e8602a; box-shadow: 0 0 0 3px rgba(232,96,42,.1); }
+  .d3-insights-btn { margin-top: 20px; width: 100%; background: linear-gradient(135deg, #e8602a, #f5956a); border: none; border-radius: 50px; color: #fff; font-size: 14px; font-weight: 700; padding: 14px; cursor: pointer; font-family: 'Manrope', sans-serif; box-shadow: 0 8px 24px rgba(232,96,42,.38); transition: all .2s; }
+  .d3-insights-btn:hover { transform: translateY(-1px); }
+
+  /* ═══ DESIGN 4 — Glassmorphism ═══ */
+  #d4 { background: linear-gradient(135deg, #fce4ec 0%, #e8eaf6 50%, #e0f7fa 100%); }
+  .d4-phone { width: 300px; background: rgba(255,255,255,.55); backdrop-filter: blur(20px); border-radius: 44px; border: 1px solid rgba(255,255,255,.8); box-shadow: 0 30px 80px rgba(0,0,0,.12), inset 0 1px 0 rgba(255,255,255,.9); overflow: hidden; font-family: 'Manrope', sans-serif; }
+  .d4-statusbar { display: none; }
+  .d4-header { display: flex; justify-content: space-between; align-items: center; padding: 6px 22px 12px; }
+  .d4-title-sm { font-size: 13px; font-weight: 700; color: #7c4dff; }
+  .d4-body { padding: 0 20px 30px; }
+  .d4-dots { display: flex; gap: 6px; justify-content: center; margin-bottom: 18px; }
+  .d4-dot { width: 7px; height: 7px; border-radius: 50%; background: rgba(0,0,0,.12); transition: all .3s; }
+  .d4-dot.active { background: #7c4dff; width: 22px; border-radius: 4px; }
+  .d4-card { background: rgba(255,255,255,.7); backdrop-filter: blur(12px); border-radius: 28px; padding: 26px 16px 22px; min-height: 195px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 12px; border: 1px solid rgba(255,255,255,.9); box-shadow: 0 8px 32px rgba(124,77,255,.12); }
+  .d4-card-title { font-size: 16px; font-weight: 800; color: #37474f; }
+  .d4-icon { font-size: 62px; line-height: 1; }
+  .d4-btn { margin-top: 18px; width: 100%; background: linear-gradient(135deg, #7c4dff, #e040fb); border: none; border-radius: 50px; color: #fff; font-size: 20px; padding: 14px; cursor: pointer; box-shadow: 0 8px 24px rgba(124,77,255,.4); transition: all .2s; }
+  .d4-btn:hover { transform: translateY(-1px); }
+  .d4-form-label { font-size: 12px; color: #7c4dff; font-weight: 700; margin-bottom: 6px; margin-top: 16px; }
+  .d4-input { width: 100%; background: rgba(255,255,255,.8); border: 1.5px solid rgba(124,77,255,.25); border-radius: 16px; padding: 11px 14px; font-size: 14px; font-family: 'Manrope', sans-serif; color: #37474f; outline: none; transition: border-color .2s, box-shadow .2s; }
+  .d4-input:focus { border-color: #7c4dff; box-shadow: 0 0 0 3px rgba(124,77,255,.15); }
+  .d4-insights-btn { margin-top: 22px; width: 100%; background: linear-gradient(135deg, #7c4dff, #e040fb); border: none; border-radius: 50px; color: #fff; font-size: 14px; font-weight: 800; padding: 14px; cursor: pointer; font-family: 'Manrope', sans-serif; box-shadow: 0 8px 24px rgba(124,77,255,.4); transition: all .2s; }
+  .d4-insights-btn:hover { transform: translateY(-1px); }
+
+  /* ═══ DESIGN 5 — Earthy Minimal ═══ */
+  #d5 { background: #2c2416; }
+  .d5-phone { width: 300px; background: #faf8f3; border-radius: 36px; overflow: hidden; font-family: 'Cormorant Garamond', serif; box-shadow: 0 40px 100px rgba(0,0,0,.6); border: 2px solid #e8e0d0; }
+  .d5-statusbar { display: none; }
+  .d5-header { display: flex; justify-content: space-between; align-items: center; padding: 6px 22px 12px; border-bottom: 1px solid #e8e0d0; }
+  .d5-title-sm { font-size: 14px; color: #6b5d4a; font-style: italic; font-weight: 300; }
+  .d5-body { padding: 0 20px 28px; }
+  .d5-dots { display: flex; gap: 6px; justify-content: center; margin: 18px 0; }
+  .d5-dot { width: 5px; height: 5px; border-radius: 50%; background: #d4c9b8; transition: all .3s; }
+  .d5-dot.active { background: #8b6f47; width: 18px; border-radius: 3px; }
+  .d5-card { background: linear-gradient(145deg, #f0ebe0, #e8e0ce); border-radius: 20px; padding: 28px 16px 22px; min-height: 195px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 10px; border: 1px solid #d4c9b8; }
+  .d5-card-title { font-size: 20px; font-weight: 600; color: #3d2e1e; letter-spacing: .02em; }
+  .d5-icon { font-size: 60px; line-height: 1; }
+  .d5-subtitle { font-size: 11px; color: #8b7055; font-style: italic; letter-spacing: .05em; font-family: 'Manrope', sans-serif; }
+  .d5-btn { margin-top: 18px; width: 100%; background: #8b6f47; border: none; border-radius: 50px; color: #faf8f3; font-size: 20px; padding: 13px; cursor: pointer; box-shadow: 0 6px 20px rgba(139,111,71,.35); transition: all .2s; }
+  .d5-btn:hover { background: #7a5f3a; }
+  .d5-form-label { font-size: 11px; color: #8b7055; font-style: italic; margin-bottom: 5px; margin-top: 16px; letter-spacing: .04em; }
+  .d5-input { width: 100%; background: #f5f0e8; border: 1px solid #d4c9b8; border-radius: 10px; padding: 10px 12px; font-size: 15px; font-family: 'Cormorant Garamond', serif; color: #3d2e1e; outline: none; transition: border-color .2s; }
+  .d5-input:focus { border-color: #8b6f47; background: #fff; }
+  .d5-insights-btn { margin-top: 22px; width: 100%; background: #8b6f47; border: none; border-radius: 50px; color: #faf8f3; font-size: 16px; font-weight: 600; padding: 13px; cursor: pointer; font-family: 'Cormorant Garamond', serif; letter-spacing: .06em; box-shadow: 0 6px 20px rgba(139,111,71,.35); transition: all .2s; }
+  .d5-insights-btn:hover { background: #7a5f3a; }
+
+  /* ═══ DESIGN 6 — Deep Ocean ═══ */
+  #d6 { background: linear-gradient(160deg, #0d1f35 0%, #0a1628 60%, #061020 100%); }
+  .d6-phone { width: 300px; background: #0e2140; border-radius: 40px; overflow: hidden; font-family: 'DM Sans', sans-serif; border: 1px solid rgba(100,180,255,.15); box-shadow: 0 0 0 1px rgba(100,180,255,.06), 0 40px 90px rgba(0,0,0,.7); }
+  .d6-statusbar { display: none; }
+  .d6-header { display: flex; justify-content: space-between; align-items: center; padding: 6px 22px 14px; }
+  .d6-title-sm { font-size: 13px; font-weight: 500; color: rgba(160,210,255,.8); }
+  .d6-body { padding: 0 20px 30px; }
+  .d6-dots { display: flex; gap: 6px; justify-content: center; margin-bottom: 20px; }
+  .d6-dot { width: 7px; height: 7px; border-radius: 50%; background: rgba(100,180,255,.15); transition: all .3s; }
+  .d6-dot.active { background: #4da8ff; width: 22px; border-radius: 4px; box-shadow: 0 0 8px rgba(77,168,255,.5); }
+  .d6-card { background: linear-gradient(145deg, #142d50 0%, #0f2240 100%); border-radius: 24px; padding: 28px 16px 22px; min-height: 200px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 12px; border: 1px solid rgba(77,168,255,.15); box-shadow: inset 0 1px 0 rgba(255,255,255,.04), 0 8px 32px rgba(0,0,0,.3); }
+  .d6-card-title { font-size: 16px; font-weight: 600; color: #c8e8ff; letter-spacing: .02em; }
+  .d6-icon { font-size: 64px; line-height: 1; filter: drop-shadow(0 4px 16px rgba(77,168,255,.3)); }
+  .d6-tag { font-size: 11px; color: rgba(100,180,255,.5); font-weight: 400; }
+  .d6-btn { margin-top: 18px; width: 100%; background: linear-gradient(135deg, #1a6fd4, #4da8ff); border: none; border-radius: 50px; color: #fff; font-size: 20px; padding: 14px; cursor: pointer; box-shadow: 0 8px 24px rgba(29,111,212,.45); transition: all .2s; }
+  .d6-btn:hover { transform: translateY(-1px); box-shadow: 0 12px 32px rgba(29,111,212,.55); }
+  .d6-form-label { font-size: 12px; color: rgba(160,210,255,.6); font-weight: 500; margin-bottom: 6px; margin-top: 16px; }
+  .d6-input { width: 100%; background: rgba(77,168,255,.07); border: 1px solid rgba(77,168,255,.2); border-radius: 14px; padding: 11px 14px; color: #c8e8ff; font-size: 14px; font-family: 'DM Sans', sans-serif; outline: none; transition: border-color .2s, box-shadow .2s; }
+  .d6-input:focus { border-color: #4da8ff; box-shadow: 0 0 0 3px rgba(77,168,255,.12); }
+  .d6-input::placeholder { color: rgba(100,180,255,.25); }
+  .d6-insights-btn { margin-top: 22px; width: 100%; background: linear-gradient(135deg, #1a6fd4, #4da8ff); border: none; border-radius: 50px; color: #fff; font-size: 14px; font-weight: 600; padding: 14px; cursor: pointer; font-family: 'DM Sans', sans-serif; box-shadow: 0 8px 24px rgba(29,111,212,.45); transition: all .2s; }
+  .d6-insights-btn:hover { transform: translateY(-1px); }
+
+  .d6-tag { font-size: 11px; color: rgba(100,180,255,.5); font-weight: 400; }
+  svg.ia { fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+  svg.im { fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; }
+</style>
+</head>
+<body>
+
+<nav id="design-nav">
+  <button class="nav-btn active" onclick="showDesign(1)">① Soft Mint</button>
+  <button class="nav-btn" onclick="showDesign(2)">② Dark Luxury</button>
+  <button class="nav-btn" onclick="showDesign(3)">③ Coral Sunrise</button>
+  <button class="nav-btn" onclick="showDesign(4)">④ Glassmorphism</button>
+  <button class="nav-btn" onclick="showDesign(5)">⑤ Earthy Minimal</button>
+  <button class="nav-btn" onclick="showDesign(6)">⑥ Deep Ocean</button>
+</nav>
+
+<div id="designs-wrapper">
+
+  <!-- DESIGN 1 -->
+  <div id="d1" class="design-scene active">
+    <div class="d1-phone">
+      <div class="d1-statusbar"><span>9:41</span><span>●●● WiFi ■</span></div>
+      <div class="d1-header">
+        <svg width="20" height="20" viewBox="0 0 24 24" class="ia" style="color:#555"><polyline points="15 18 9 12 15 6"/></svg>
+        <span class="d1-title-sm" id="d1-ht">home insurance</span>
+        <svg width="20" height="20" viewBox="0 0 24 24" class="im" style="color:#555"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
+      </div>
+      <div class="d1-body">
+        <div class="d1-dots"><div class="d1-dot active" id="d1d0"></div><div class="d1-dot" id="d1d1"></div><div class="d1-dot" id="d1d2"></div><div class="d1-dot" id="d1d3"></div></div>
+        <div id="d1c"></div>
+        <button class="d1-btn" id="d1b" onclick="next(1)">✓</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- DESIGN 2 -->
+  <div id="d2" class="design-scene">
+    <div class="d2-phone">
+      <div class="d2-statusbar"><span>9:41</span><span>●●● 5G ■</span></div>
+      <div class="d2-header">
+        <svg width="20" height="20" viewBox="0 0 24 24" class="ia" style="color:rgba(255,255,255,.5)"><polyline points="15 18 9 12 15 6"/></svg>
+        <span class="d2-title-sm" id="d2-ht">HOME INSURANCE</span>
+        <svg width="20" height="20" viewBox="0 0 24 24" class="im" style="color:rgba(255,255,255,.4)"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
+      </div>
+      <div class="d2-body">
+        <div class="d2-dots"><div class="d2-dot active" id="d2d0"></div><div class="d2-dot" id="d2d1"></div><div class="d2-dot" id="d2d2"></div><div class="d2-dot" id="d2d3"></div></div>
+        <div id="d2c"></div>
+        <button class="d2-btn" id="d2b" onclick="next(2)">✓</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- DESIGN 3 -->
+  <div id="d3" class="design-scene">
+    <div class="d3-phone">
+      <div class="d3-statusbar"><span>9:41</span><span>●●● WIFI ■</span></div>
+      <div class="d3-header">
+        <svg width="18" height="18" viewBox="0 0 24 24" class="ia" style="color:#c05a3a"><polyline points="15 18 9 12 15 6"/></svg>
+        <span class="d3-title-sm" id="d3-ht">home insurance</span>
+        <svg width="18" height="18" viewBox="0 0 24 24" class="im" style="color:#c05a3a"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
+      </div>
+      <div class="d3-body">
+        <div class="d3-dots"><div class="d3-dot active" id="d3d0"></div><div class="d3-dot" id="d3d1"></div><div class="d3-dot" id="d3d2"></div><div class="d3-dot" id="d3d3"></div></div>
+        <div id="d3c"></div>
+        <button class="d3-btn" id="d3b" onclick="next(3)">✓</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- DESIGN 4 -->
+  <div id="d4" class="design-scene">
+    <div class="d4-phone">
+      <div class="d4-statusbar"><span>9:41</span><span>●●● WiFi ■</span></div>
+      <div class="d4-header">
+        <svg width="20" height="20" viewBox="0 0 24 24" class="ia" style="color:#7c4dff"><polyline points="15 18 9 12 15 6"/></svg>
+        <span class="d4-title-sm" id="d4-ht">home insurance</span>
+        <svg width="20" height="20" viewBox="0 0 24 24" class="im" style="color:#7c4dff"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
+      </div>
+      <div class="d4-body">
+        <div class="d4-dots"><div class="d4-dot active" id="d4d0"></div><div class="d4-dot" id="d4d1"></div><div class="d4-dot" id="d4d2"></div><div class="d4-dot" id="d4d3"></div></div>
+        <div id="d4c"></div>
+        <button class="d4-btn" id="d4b" onclick="next(4)">✓</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- DESIGN 5 -->
+  <div id="d5" class="design-scene">
+    <div class="d5-phone">
+      <div class="d5-statusbar"><span>9:41</span><span>●●● WiFi ■</span></div>
+      <div class="d5-header">
+        <svg width="20" height="20" viewBox="0 0 24 24" class="ia" style="color:#8b6f47"><polyline points="15 18 9 12 15 6"/></svg>
+        <span class="d5-title-sm" id="d5-ht">home insurance</span>
+        <svg width="20" height="20" viewBox="0 0 24 24" class="im" style="color:#8b6f47"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
+      </div>
+      <div class="d5-body">
+        <div class="d5-dots"><div class="d5-dot active" id="d5d0"></div><div class="d5-dot" id="d5d1"></div><div class="d5-dot" id="d5d2"></div><div class="d5-dot" id="d5d3"></div></div>
+        <div id="d5c"></div>
+        <button class="d5-btn" id="d5b" onclick="next(5)">✓</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- DESIGN 6 -->
+  <div id="d6" class="design-scene">
+    <div class="d6-phone">
+      <div class="d6-statusbar"><span>09:41</span><span>SIG:●●● NET:5G</span></div>
+      <div class="d6-header">
+        <svg width="20" height="20" viewBox="0 0 24 24" class="ia" style="color:rgba(160,210,255,.6)"><polyline points="15 18 9 12 15 6"/></svg>
+        <span class="d6-title-sm" id="d6-ht">home insurance</span>
+        <svg width="20" height="20" viewBox="0 0 24 24" class="im" style="color:rgba(160,210,255,.5)"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
+      </div>
+      <div class="d6-body">
+        <div class="d6-dots"><div class="d6-dot active" id="d6d0"></div><div class="d6-dot" id="d6d1"></div><div class="d6-dot" id="d6d2"></div><div class="d6-dot" id="d6d3"></div></div>
+        <div id="d6c"></div>
+        <button class="d6-btn" id="d6b" onclick="next(6)">[ CONFIRM ]</button>
+      </div>
+    </div>
+  </div>
+
+</div>
+
+<script>
+const STEPS = [
+  { label:'Life insurance',  title:'life insurance',  icon:'❤️' },
+  { label:'Car insurance',   title:'car insurance',   icon:'🚗' },
+  { label:'Home insurance',  title:'home insurance',  icon:'🏠' },
+];
+
+const state = {1:0, 2:0, 3:0, 4:0, 5:0, 6:0};
+
+const cfg = {
+  1:{ ht:'d1-ht', c:'d1c', b:'d1b', pfx:'d1', dot:'d1-dot', cardCls:'d1-card', titleCls:'d1-card-title', iconCls:'d1-icon', btnCls:'d1-btn', insBtn:'d1-insights-btn', lbl:'d1-form-label', inp:'d1-input', htFn:t=>t, confirmTxt:'✓', btnLbl:'Get insights', extraCard:'', extraTag:'' },
+  2:{ ht:'d2-ht', c:'d2c', b:'d2b', pfx:'d2', dot:'d2-dot', cardCls:'d2-card', titleCls:'d2-card-title', iconCls:'d2-icon', btnCls:'d2-btn', insBtn:'d2-insights-btn', lbl:'d2-form-label', inp:'d2-input', htFn:t=>t.toUpperCase(), confirmTxt:'✓', btnLbl:'GET INSIGHTS', extraCard:'', extraTag:'' },
+  3:{ ht:'d3-ht', c:'d3c', b:'d3b', pfx:'d3', dot:'d3-dot', cardCls:'d3-card', titleCls:'d3-card-title', iconCls:'d3-icon', btnCls:'d3-btn', insBtn:'d3-insights-btn', lbl:'d3-form-label', inp:'d3-input', htFn:t=>t, confirmTxt:'✓', btnLbl:'Get insights', extraCard:'<div class="d3-tag">select to continue</div>', extraTag:'' },
+  4:{ ht:'d4-ht', c:'d4c', b:'d4b', pfx:'d4', dot:'d4-dot', cardCls:'d4-card', titleCls:'d4-card-title', iconCls:'d4-icon', btnCls:'d4-btn', insBtn:'d4-insights-btn', lbl:'d4-form-label', inp:'d4-input', htFn:t=>t, confirmTxt:'✓', btnLbl:'Get insights', extraCard:'', extraTag:'' },
+  5:{ ht:'d5-ht', c:'d5c', b:'d5b', pfx:'d5', dot:'d5-dot', cardCls:'d5-card', titleCls:'d5-card-title', iconCls:'d5-icon', btnCls:'d5-btn', insBtn:'d5-insights-btn', lbl:'d5-form-label', inp:'d5-input', htFn:t=>t, confirmTxt:'✓', btnLbl:'Get insights', extraCard:'<div class="d5-subtitle">select to continue</div>', extraTag:'' },
+  6:{ ht:'d6-ht', c:'d6c', b:'d6b', pfx:'d6', dot:'d6-dot', cardCls:'d6-card', titleCls:'d6-card-title', iconCls:'d6-icon', btnCls:'d6-btn', insBtn:'d6-insights-btn', lbl:'d6-form-label', inp:'d6-input', htFn:t=>t, confirmTxt:'✓', btnLbl:'Get insights', extraCard:'<div class="d6-tag">select to continue</div>', extraTag:'' },
+};
+
+function render(d) {
+  const step = state[d];
+  const s = STEPS[step];
+  const c = cfg[d];
+  const dots = [0,1,2,3];
+
+  if (s) {
+    document.getElementById(c.ht).textContent = c.htFn(s.title);
+    dots.forEach(i => {
+      document.getElementById(c.pfx+'d'+i).className = c.dot + (i===step?' active':'');
+    });
+
+    const extra = c.extraCard || '';
+    document.getElementById(c.c).innerHTML =
+      `<div class="${c.cardCls}">${extra}<div class="${c.titleCls}">${s.label}</div><div class="${c.iconCls}">${s.icon}</div></div>`;
+
+    const btn = document.getElementById(c.b);
+    btn.style.display = '';
+    btn.textContent = c.confirmTxt;
+    btn.onclick = () => next(d);
+
+  } else {
+    document.getElementById(c.ht).textContent = c.htFn('home insurance');
+    dots.forEach(i => {
+      document.getElementById(c.pfx+'d'+i).className = c.dot + (i===3?' active':'');
+    });
+
+    document.getElementById(c.c).innerHTML =
+      `<div class="${c.lbl}">Property type</div>
+       <input class="${c.inp}" type="text" placeholder="">
+       <div class="${c.lbl}">Living area (sq. ft.)</div>
+       <input class="${c.inp}" type="text" placeholder="">`;
+
+    document.getElementById(c.b).style.display = 'none';
+
+    const ib = document.createElement('button');
+    ib.className = c.insBtn;
+    ib.textContent = c.btnLbl;
+    ib.onclick = () => { state[d]=0; render(d); document.getElementById(c.b).style.display=''; };
+    document.getElementById(c.c).appendChild(ib);
+  }
+}
+
+function next(d) {
+  state[d]++;
+  render(d);
+}
+
+function showDesign(n) {
+  document.querySelectorAll('.design-scene').forEach(el => el.classList.remove('active'));
+  document.querySelectorAll('.nav-btn').forEach((b,i) => b.classList.toggle('active', i===n-1));
+  document.getElementById('d'+n).classList.add('active');
+}
+
+// Init all
+[1,2,3,4,5,6].forEach(render);
+</script>
+</body>
+</html>
